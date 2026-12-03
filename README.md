@@ -1,8 +1,8 @@
 > [!NOTE]
 > Part of my [Windows 11 Order of Business](https://github.com/tenkeyful/win-11-ofb).
-<a href="https://raw.githubusercontent.com/tenkeyful/win-11-bat/main/scripts/BSOD%20Repair.bat" download="BSOD Repair.bat">Download BSOD Repair</a>
+
 ### Reason to write `.bat` scripts
-| <div align="center">No.</div> | <div align="center">Name (click to download)</div> | <div align="center">Note</div> |
+| <div align="center">No.</div> | <div align="center">Name (click to view)</div> | <div align="center">Note</div> |
 | :--- | :--- | :--- |
 | 1 | [BSOD Repair](https://raw.githubusercontent.com/tenkeyful/win-11-bat/main/scripts/BSOD%20Repair.bat) | Like it or not, I do get BSOD every now and then. To fix my Windows machine, I have to search up commands on my phone, which I'm tired of doing so. Therefore, I decided to learn a little bit of Batch scripting so that I can make a simple script that automatically runs the commands in question. |
 | 2 | [Internet Check](https://raw.githubusercontent.com/tenkeyful/win-11-bat/main/scripts/Internet%20Check.bat) | Same goes for when Wi-Fi in Action Center says `No internet, secured`. Most tutorials teach bullshit like `ipconfig /flushdns` (that only deletes temporarily stored DNS records for fucking god's sake 🫩), so I got the commands from [memstechtips](https://memstechtips.com/fix-slow-internet-windows-11/) whom I watch his YouTube videos frequently. |
