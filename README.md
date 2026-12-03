@@ -1,6 +1,6 @@
 > [!NOTE]
 > Part of my [Windows 11 Order of Business](https://github.com/tenkeyful/win-11-ofb).
-
+<a href="https://raw.githubusercontent.com/tenkeyful/win-11-bat/main/scripts/BSOD%20Repair.bat" download="BSOD Repair.bat">Download BSOD Repair</a>
 ### Reason to write `.bat` scripts
 | <div align="center">No.</div> | <div align="center">Name (click to download)</div> | <div align="center">Note</div> |
 | :--- | :--- | :--- |
