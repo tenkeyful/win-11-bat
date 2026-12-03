@@ -2,14 +2,9 @@
 > Part of my [Windows 11 Order of Business](https://github.com/tenkeyful/win-11-ofb).
 
 ### Reason to write .bat scripts
-`BSOD Repair.bat`
-Like it or not, I do get BSOD every now and then. To fix my Windows machine, I have to search up commands on my phone, which I'm tired of doing so. Therefore, I decided to learn a little bit of Batch scripting so that I can make a simple script that automatically runs the commands in question.
-
-`Internet Check.bat`
-Same goes for when Wi-Fi in Action Center says `No internet, secured`. Most tutorials teach bullshit like `ipconfig /flushdns` (that only deletes temporarily stored DNS records for fucking god's sake 🫩), so I got the commands from [memstechtips](https://memstechtips.com/fix-slow-internet-windows-11/) whom I watch his YouTube videos frequently.
-
-`blog.bat`, `Add-on Development.bat`
-I run a blog, and I'm tired of manually `Ctrl` + `R` → type C → arrow → Enter → click on Address bar → type `code .` → `Ctrl` + `backtick` → type `npm run dev`. Same goes for `about:addons` and `about:debugging`.
+- `BSOD Repair.bat`: Like it or not, I do get BSOD every now and then. To fix my Windows machine, I have to search up commands on my phone, which I'm tired of doing so. Therefore, I decided to learn a little bit of Batch scripting so that I can make a simple script that automatically runs the commands in question.
+- `Internet Check.bat`: Same goes for when Wi-Fi in Action Center says `No internet, secured`. Most tutorials teach bullshit like `ipconfig /flushdns` (that only deletes temporarily stored DNS records for fucking god's sake 🫩), so I got the commands from [memstechtips](https://memstechtips.com/fix-slow-internet-windows-11/) whom I watch his YouTube videos frequently.
+- `blog.bat`, `Add-on Development.bat`: I run a blog, and I'm tired of manually `Ctrl` + `R` → type C → arrow → Enter → click on Address bar → type `code .` → `Ctrl` + `backtick` → type `npm run dev`. Same goes for `about:addons` and `about:debugging`.
 
 I rarely if not ever have a duplication file issue but in case I do, I might use [this Chinese guy's PowerShell script](https://github.com/zouyonghe/remove-duplicate-files).
 
