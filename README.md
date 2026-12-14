@@ -16,7 +16,10 @@
 Syntax:
 ```bat
 @echo off
-echo Hello, world!
+title Windows Network Check
+echo Checking connectivity to Cloudflare DNS...
+ping -n 1 1.1.1.1
+echo.
 pause
 ```
 - Without `@echo off`, CMD/Terminal displays each command before executing it.
@@ -26,78 +29,99 @@ pause
 - `rem` or `::` to write a comment, Batch scripting unfortunately doesn't support inline comment.
 
 ```bat
-set name=Windows
-echo %name%
+set "PROJECT_DIR=%USERPROFILE%\source\website"
+echo Project folder: %PROJECT_DIR%
 ```
 - Wrap `var=[STR_WITH_WHITESPACE]` in quotation marks to prevent accidental trailing spaces from becoming part of the variable value.
 
 ```bat
-set /p name=Enter your name: 
-echo Hello, %name%!
+set /p "PROJECT_DIR=Enter the project folder path: "
+
+if exist "%PROJECT_DIR%\." (
+    echo Opening the project in VS Code...
+    start "" code "%PROJECT_DIR%"
+) else (
+    echo That folder does not exist.
+)
 ```
 
 ```bat
-set /a result=10+20
-echo %result%
+@echo off
+set /a "retryCount=0"
+
+:tryConnection
+set /a "retryCount+=1"
+echo Connection attempt %retryCount% of 3...
+ping -n 1 1.1.1.1 >nul
+
+if errorlevel 1 if %retryCount% lss 3 goto tryConnection
+
+if errorlevel 1 (
+    echo No response from 1.1.1.1 after 3 attempts.
+) else (
+    echo The host responded successfully.
+)
 ```
+- `set /a` evaluates integer arithmetic.
 
 ```bat
-set /p answer=Continue? (Y/N): 
+set /p "answer=Open the website project in VS Code? (Y/N): "
 
 if /i "%answer%"=="Y" (
-    echo Continuing...
+    start "" code "%USERPROFILE%\source\website"
 ) else (
-    echo Cancelled.
+    echo Project launch cancelled.
 )
 ```
 - `/i` makes the comparison case-insensitive.
 - Look into comparison operators, I can't be bothered to write more examples.
 
 ```bat
-if exist "example.txt" (
-    echo File found!
+if exist "%WINDIR%\System32\drivers\etc\hosts" (
+    echo The Windows hosts file exists. Opening it in Notepad...
+    notepad.exe "%WINDIR%\System32\drivers\etc\hosts"
 ) else (
-    echo File not found!
+    echo The Windows hosts file could not be found.
 )
 ```
 
 ```bat
-[INSERT_COMMAND]
+where.exe code >nul 2>&1
 
 if errorlevel 1 (
-    echo The command reported an error.
+    echo The VS Code command-line launcher is not available in PATH.
 ) else (
-    echo Command completed successfully.
+    echo The VS Code command-line launcher is available.
 )
 ```
 - `errorlevel`: 0 = success, nonzero = error
 
 ```bat
 @echo off
+:checkNetwork
+echo Testing internet connectivity...
+ping -n 1 1.1.1.1
 
-:start
-echo Hello!
+echo.
+set /p "answer=Run the network test again? (Y/N): "
+if /i "%answer%"=="Y" goto checkNetwork
 
-set /p answer=Run again? (Y/N): 
-
-if /i "%answer%"=="Y" goto start
-
-echo Goodbye!
+echo Network check finished.
 pause
 ```
 - A label begins with `:`.
 - `goto` jumps to that label.
 
 ```bat
-for %%i in (1 2 3 4 5) do (
-    echo Number: %%i
+for %%f in ("%USERPROFILE%\Downloads\*.msi") do (
+    if exist "%%~f" echo Installer found: %%~f
 )
 ```
-- Inside a .bat file, use `%%i`. In CMD, use `%i`.
+- Inside a .bat file, use `%%f`. In CMD, use `%f`.
 
 ```bat
-for %%f in (*.txt) do (
-    echo Found: %%f
+for %%f in ("%TEMP%\*.log") do (
+    if exist "%%~f" echo Temporary log file: %%~f
 )
 ```
 
@@ -111,11 +135,14 @@ call another-script.bat
 ```
 
 ```bat
+@echo off
 setlocal
 
-set "example=Hello"
+set "LOG_DIR=%LOCALAPPDATA%\MyUtility\Logs"
+if not exist "%LOG_DIR%" mkdir "%LOG_DIR%"
 
-echo %example%
+echo Log files will be saved in "%LOG_DIR%".
+endlocal
 ```
 - Keep variable changes local to the script.
 
