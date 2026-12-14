@@ -10,10 +10,10 @@
 | 4 | [Add-on Development](https://raw.githubusercontent.com/tenkeyful/win-11-bat/main/scripts/Add-on%20Development.bat) | I also develop add-ons, and I'm also tired of manually typing `about:addons` and `about:debugging` in the address bar. |
 
 ---
-### Syntax
+> [!IMPORTANT]
+> The problem is that, well, I'm not a Windows sysadmin. Unlike JS or Cpp, I don't have an obligation to learn and use Batch scripting everyday, so inevitably I will forget how to write a `.bat` file. Below is a quick (not comprehensive) syntax reference for my future self.
 
-The problem is that, well, I'm not a Windows sysadmin. Unlike JS or Cpp, I don't have an obligation to learn and use Batch scripting everyday, so inevitably I will forget how to write a `.bat` file. Below is a quick (not comprehensive) syntax reference for my future self.
-
+Syntax:
 ```bat
 @echo off
 echo Hello, world!
